@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan - Budget Analyzer</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        
+        <aside class="sidebar">
+            <h2 class="app-title">Budget Analyzer</h2>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="transaksi.html" class="nav-item"><i class="fas fa-edit"></i> Transaksi</a>
+                <a href="laporan.html" class="nav-item active"><i class="fas fa-chart-pie"></i> Laporan</a>
+                <a href="pengaturan.html" class="nav-item"><i class="fas fa-cog"></i> Pengaturan</a>
+            </nav>
+            <a href="index.html" class="nav-item logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </aside>
+
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Laporan & Analisis Budget</h1>
+                <div class="user-info">
+                    <span id="report-period-display">Analisis Bulan Ini</span> 
+                </div>
+            </header>
+
+            <section class="card-container" id="report-controls">
+                <form id="report-filter-form" class="form-row">
+                    <div class="input-group">
+                        <label for="periode-select">Pilih Periode Laporan</label>
+                        <select id="periode-select">
+                            <option value="current">Bulan Ini</option>
+                            <option value="last">Bulan Lalu</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="gradient-btn small-btn">Tampilkan Laporan</button>
+                </form>
+            </section>
+
+            <section class="card-container" id="deviation-analysis">
+                <h2 id="analysis-title">Analisis Deviasi (Target vs. Aktual)</h2> 
+                <div id="deviation-chart-area" class="chart-area">
+                </div>
+                <div id="deviation-summary" class="summary-details">
+                </div>
+            </section>
+            
+            <section class="card-container" id="top-categories">
+                <h2>Detail Pengeluaran (Sub-Kategori)</h2>
+                <div id="category-chart-area">
+                </div>
+                <ul id="category-list">
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/laporan.js"></script>
+</body>
+</html>

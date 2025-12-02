@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan - Budget Analyzer</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        
+        <aside class="sidebar">
+            <h2 class="app-title">Budget Analyzer</h2>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="transaksi.html" class="nav-item"><i class="fas fa-edit"></i> Transaksi</a>
+                <a href="laporan.html" class="nav-item"><i class="fas fa-chart-pie"></i> Laporan</a>
+                <a href="pengaturan.html" class="nav-item active"><i class="fas fa-cog"></i> Pengaturan</a>
+            </nav>
+            <a href="index.html" class="nav-item logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </aside>
+
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Pengaturan Aplikasi</h1>
+            </header>
+
+            <section class="card-container" id="account-settings">
+                <h2>1. Pengaturan Profil & Keamanan</h2>
+                
+                <form id="change-password-form" class="setting-form">
+                    <h3>Ubah Kata Sandi</h3>
+                    <div class="input-group"><label>Password Lama</label><input type="password" id="old-pass" required></div>
+                    <div class="input-group"><label>Password Baru</label><input type="password" id="new-pass" required></div>
+                    <button type="submit" class="gradient-btn small-btn">Simpan Password</button>
+                </form>
+                
+                <button id="delete-account-btn" class="gradient-btn danger-btn" style="margin-top: 20px;">Hapus Akun Permanen</button>
+            </section>
+
+            <section class="card-container" id="category-management">
+                <h2>2. Manajemen Sub-Kategori</h2>
+                
+                <form id="add-category-form" class="setting-form form-row">
+                    <div class="input-group"><label>Nama Kategori Baru</label><input type="text" id="new-category-name" required></div>
+                    <div class="input-group">
+                        <label>Alokasi Induk</label>
+                        <select id="new-category-parent" required>
+                            <option value="needs">Kebutuhan (50%)</option>
+                            <option value="wants">Keinginan (30%)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="gradient-btn small-btn">Tambah</button>
+                </form>
+
+                <h3>Daftar Sub-Kategori Anda</h3>
+                <div id="category-list-display">
+                    <p>(Akan diisi oleh JavaScript dari data transaksi/kategori)</p>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+
+    <script src="js/pengaturan.js"></script>
+</body>
+</html>
